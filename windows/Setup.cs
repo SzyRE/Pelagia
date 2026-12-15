@@ -30,11 +30,27 @@ static class SetupProgram {
   }
 }
 static class Files {
+  static string resolvedRoot;
   public static string LocalRoot {
     get {
       string o=Environment.GetEnvironmentVariable("PELAGIA_INSTALL_ROOT");
       if(!string.IsNullOrEmpty(o))return o;
-      return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Pelagia");
+      if(resolvedRoot!=null)return resolvedRoot;
+      string local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+      string best=null;
+      foreach(string name in new[]{"Pelagia","Pelagia-App"}) {
+        string dir=Path.Combine(local,name);
+        try {
+          Directory.CreateDirectory(dir);
+          string probe=Path.Combine(dir,"write.test");
+          File.WriteAllText(probe,"1");
+          File.Delete(probe);
+          best=dir;break;
+        } catch(Exception) {}
+      }
+      if(best==null)best=Path.Combine(local,"Pelagia");
+      resolvedRoot=best;
+      return best;
     }
   }
   public static string AppDir { get { return Path.Combine(LocalRoot,"app"); } }
@@ -101,15 +117,44 @@ static class Files {
       } catch(Exception) {}
     }
   }
+  static void StopRunning() {
+    foreach(string name in new[]{"Pelagia.Viewer","Pelagia-Windows-x64"}) {
+      foreach(var proc in Process.GetProcessesByName(name)) {
+        try { proc.Kill(); proc.WaitForExit(1500); } catch(Exception) {}
+      }
+    }
+  }
+  static void ReplaceApp(string app,string staging) {
+    Exception last=null;
+    for(int attempt=0;attempt<4;attempt++) {
+      try {
+        if(Directory.Exists(app))Directory.Delete(app,true);
+        Directory.Move(staging,app);
+        return;
+      } catch(Exception ex) {
+        last=ex;
+        StopRunning();
+        System.Threading.Thread.Sleep(500);
+      }
+    }
+    throw new IOException("Cannot replace "+app,last);
+  }
   public static string Install() {
-    Directory.CreateDirectory(LocalRoot);
-    string staging=Path.Combine(LocalRoot,"app.tmp"), app=AppDir;
-    if(Directory.Exists(staging))Directory.Delete(staging,true);
-    Directory.CreateDirectory(staging);
-    ExtractPayload(staging);
-    File.WriteAllText(Path.Combine(staging,"version.txt"),Version);
-    if(Directory.Exists(app))Directory.Delete(app,true);
-    Directory.Move(staging,app);
+    string root=LocalRoot;
+    Directory.CreateDirectory(root);
+    foreach(string old in Directory.GetDirectories(root,"app.tmp*")) {
+      try { Directory.Delete(old,true); } catch(Exception) {}
+    }
+    string staging=Path.Combine(root,"app.tmp-"+Guid.NewGuid().ToString("N").Substring(0,8)), app=AppDir;
+    try {
+      Directory.CreateDirectory(staging);
+      ExtractPayload(staging);
+      File.WriteAllText(Path.Combine(staging,"version.txt"),Version);
+      ReplaceApp(app,staging);
+    } catch(Exception) {
+      try { if(Directory.Exists(staging))Directory.Delete(staging,true); } catch(Exception) {}
+      throw;
+    }
     try { File.Copy(Application.ExecutablePath,Path.Combine(app,"Pelagia-Setup.exe"),true); } catch(Exception) {}
     try { CreateShortcuts(); } catch(Exception) {}
     try { RegisterUninstall(); } catch(Exception) {}

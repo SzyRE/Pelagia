@@ -27,12 +27,13 @@ class Launch {
   }
   // Reuse one stable app folder so camera allow-lists recognise the exe; rebuild it when the version changes.
   static string Stable(string dir, string version) {
-    string live=Path.Combine(dir,"app"), staging=Path.Combine(dir,"app.tmp");
+    string live=Path.Combine(dir,"app");
+    string staging=Path.Combine(dir,"app.tmp-"+Guid.NewGuid().ToString("N").Substring(0,8));
     try {
       string stamp=Path.Combine(live,"version.txt");
       if(File.Exists(stamp) && File.ReadAllText(stamp).Trim()==version && File.Exists(Path.Combine(live,"Pelagia.Viewer.exe")))
         return live;
-      if(Directory.Exists(staging))Directory.Delete(staging,true);
+      foreach(string old in Directory.GetDirectories(dir,"app.tmp*")) { try { Directory.Delete(old,true); } catch(Exception) {} }
       Directory.CreateDirectory(staging);
       Extract(staging,version);
       if(Directory.Exists(live))Directory.Delete(live,true);
