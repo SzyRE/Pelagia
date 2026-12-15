@@ -7,6 +7,9 @@ Scene and gesture logic live in `web/`; the Windows and Android apps share that 
 
 **[Download installers · 下载安装包 → Releases v1.0.5](https://github.com/SzyRE/Pelagia/releases/tag/v1.0.5)**
 
+> **⚠️ 请务必下载最新的 v1.0.5。v1.0.4 及更早版本存在背景音乐失效（安卓无声 / 声音过小、鸿蒙容器静音）的问题，旧版请升级到 1.0.5。**
+> **⚠️ Please download the latest v1.0.5. Versions 1.0.4 and earlier have a broken background-music bug (quiet or silent audio, especially on Android / HarmonyOS containers) — upgrade to 1.0.5.**
+
 ---
 
 ## English
