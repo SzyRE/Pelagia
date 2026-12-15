@@ -24,4 +24,5 @@ with zipfile.ZipFile(work/'payload.zip','w',zipfile.ZIP_DEFLATED) as z:
     for f in (root/'web').rglob('*'):
         if f.is_file(): z.write(f,f.relative_to(root))
 compile_app('Launch.cs',root/'dist'/'Pelagia-Windows-x64.exe',['/resource:payload.zip,payload'])
+compile_app('Setup.cs',root/'dist'/'Pelagia-Setup-x64.exe',['/resource:payload.zip,payload'])
 

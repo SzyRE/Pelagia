@@ -18,7 +18,7 @@ Scene and gesture logic live in `web/`; the Windows and Android apps share that 
 
 | Asset | Direct download |
 | --- | --- |
-| Windows x64 (offline gesture edition) | [Pelagia-Windows-x64.exe](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Windows-x64.exe) |
+| Windows x64 installer (offline gesture edition) | [Pelagia-Setup-x64.exe](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Setup-x64.exe) |
 | Android APK (offline gesture edition, signed) | [Pelagia-Android.apk](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Android.apk) |
 | Source archive | [Pelagia-Source.zip](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Source.zip) |
 
@@ -31,7 +31,7 @@ All releases: <https://github.com/SzyRE/Pelagia/releases>
 - Offline hand-gesture control (MediaPipe Hand Landmarker, WASM, CPU): Fist / Open palm / Pinch + move / V sign. Camera frames never leave the device.
 - Demo mode that plays the gestures without a camera, so the app is fully usable without granting camera access.
 - Global **EN / 中** switch (top-right) for every UI label, persisted in local storage.
-- Windows x64 portable EXE (WebView2) and signed Android APK (Android 8.0+), both built from the same web sources.
+- Windows x64 installer (WebView2) and signed Android APK (Android 8.0+), both built from the same web sources.
 
 ### Downloads
 
@@ -39,14 +39,14 @@ Build artifacts are generated into `dist/` (git-ignored; attach them to GitHub R
 
 | File | Purpose |
 | --- | --- |
-| `Pelagia-Windows-x64.exe` | Windows offline gesture edition (needs Microsoft Edge WebView2 Runtime) |
+| `Pelagia-Setup-x64.exe` | Windows installer: installs to `%LOCALAPPDATA%\Pelagia`, creates Desktop/Start Menu shortcuts, registers an uninstaller (needs Microsoft Edge WebView2 Runtime) |
 | `Pelagia-Android.apk` | Android offline gesture edition (signed, Android 8.0+) |
 | `Pelagia-Source.zip` | Complete source tree |
 | `粒子圣诞树_深空潜境交互版.html` | Standalone offline interactive HTML (scene only, no camera; contains the original embedded music) |
 
 ### Quick start
 
-**Windows** — double-click `Pelagia-Windows-x64.exe`. It extracts itself to `%LOCALAPPDATA%\Pelagia\app` and stores WebView2 data in `%LOCALAPPDATA%\Pelagia\WebView` (keep that folder ASCII; the launcher does this automatically). Click **GESTURES → Enable camera**, or **Demo** to try gestures without a camera.
+**Windows** — download and run `Pelagia-Setup-x64.exe`. It installs the app to `%LOCALAPPDATA%\Pelagia\app` (WebView2 data goes to `%LOCALAPPDATA%\Pelagia\WebView`; keeping it under this ASCII path is what lets camera capture work), creates **Desktop** and **Start Menu** shortcuts, registers an uninstall entry (Settings → Apps → Pelagia), and offers to launch the app. The setup window is bilingual and checks the WebView2 Runtime. After launch, click **GESTURES → Enable camera**, or **Demo** to try gestures without a camera. Uninstall later via Settings → Apps (or run `Pelagia-Setup.exe --uninstall` from the install folder).
 
 **Android** — install the APK, open the app, tap **GESTURES** (top-right) → **Enable camera** or **Demo**.
 
@@ -112,8 +112,8 @@ python tools/android.py --keys ../private-signing \
   [--platform android.jar] [--aapt aapt2] [--d8 d8.jar] [--apksig apksigner.jar]
 ```
 
-- Outputs: `dist/Pelagia-Windows-x64.exe`, `dist/Pelagia-Android.apk`.
-- Windows smoke test: `Pelagia-Windows-x64.exe --smoke C:\path\to\log.txt` runs the scene with a blank test frame and never opens the camera.
+- Outputs: `dist/Pelagia-Setup-x64.exe` (installer), `dist/Pelagia-Windows-x64.exe` (portable alternative), `dist/Pelagia-Android.apk`.
+- Windows smoke test: `Pelagia-Windows-x64.exe --smoke C:\path\to\log.txt` runs the scene with a blank test frame and never opens the camera. The installer also supports `Pelagia-Setup-x64.exe --silent <log>` for unattended installs and `--uninstall`.
 - Reuse the same signing key to upgrade in place; increment `versionCode` in `android/AndroidManifest.xml` for each release. Never commit `private-signing/`, `*.p12`, `password.txt` (already covered by `.gitignore`).
 
 ### Project layout
@@ -143,7 +143,7 @@ tools/     Build scripts (windows.py, android.py, Sign.java)
 
 | 文件 | 直接下载 |
 | --- | --- |
-| Windows x64 离线手势版 | [Pelagia-Windows-x64.exe](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Windows-x64.exe) |
+| Windows x64 安装版（离线手势版） | [Pelagia-Setup-x64.exe](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Setup-x64.exe) |
 | 安卓离线手势版 APK（已签名） | [Pelagia-Android.apk](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Android.apk) |
 | 源码压缩包 | [Pelagia-Source.zip](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Source.zip) |
 
@@ -156,7 +156,7 @@ tools/     Build scripts (windows.py, android.py, Sign.java)
 - 离线手势控制（MediaPipe Hand Landmarker，WASM，CPU 推理）：握拳 / 张掌 / 捏合移动 / 比 V；画面不出本机。
 - Demo 演示不打开摄像头，未授权相机也能完整体验。
 - 右上角 **EN / 中** 全局中英文切换，选择会记忆。
-- Windows x64 绿色 EXE（WebView2）与签名 Android APK（Android 8.0+），由同一份 web 源码构建。
+- Windows x64 安装程序（WebView2）与签名 Android APK（Android 8.0+），由同一份 web 源码构建。
 
 ### 下载与产物
 
@@ -164,14 +164,14 @@ tools/     Build scripts (windows.py, android.py, Sign.java)
 
 | 文件 | 用途 |
 | --- | --- |
-| `Pelagia-Windows-x64.exe` | Windows 离线手势版（需 Microsoft Edge WebView2 Runtime） |
+| `Pelagia-Setup-x64.exe` | Windows 安装程序：安装到 `%LOCALAPPDATA%\Pelagia`，自动创建桌面/开始菜单快捷方式并登记卸载项（需 Microsoft Edge WebView2 Runtime） |
 | `Pelagia-Android.apk` | 安卓离线手势版（已签名，Android 8.0+） |
 | `Pelagia-Source.zip` | 完整项目源码 |
 | `粒子圣诞树_深空潜境交互版.html` | 独立离线交互版（仅场景，无摄像头；保留原嵌入音乐） |
 
 ### 快速开始
 
-**Windows**：双击 `Pelagia-Windows-x64.exe`。程序会自动解压到 `%LOCALAPPDATA%\Pelagia\app`，WebView2 数据在 `%LOCALAPPDATA%\Pelagia\WebView`（保持纯英文路径，启动器已自动处理）。进入后点 **GESTURES → Enable camera**，或点 **Demo** 无相机体验手势。
+**Windows**：下载并运行 `Pelagia-Setup-x64.exe`。安装程序会把应用装到 `%LOCALAPPDATA%\Pelagia\app`（WebView2 数据在 `%LOCALAPPDATA%\Pelagia\WebView`；放在这个英文路径下才能正常调用摄像头），自动创建**桌面**和**开始菜单**快捷方式，在“设置 → 应用”里登记卸载项，并可勾选安装完成后立即启动；安装界面中英双语，并会检测 WebView2 Runtime。进入后点 **GESTURES → Enable camera**，或点 **Demo** 无相机体验手势。之后可在 设置 → 应用 → Pelagia 卸载，或在安装目录运行 `Pelagia-Setup.exe --uninstall`。
 
 **安卓**：安装 APK 打开应用，右上角点 **GESTURES** → **Enable camera** 或 **Demo**。
 
@@ -237,8 +237,8 @@ python tools/android.py --keys ../private-signing \
   [--platform android.jar] [--aapt aapt2] [--d8 d8.jar] [--apksig apksigner.jar]
 ```
 
-- 产物：`dist/Pelagia-Windows-x64.exe`、`dist/Pelagia-Android.apk`。
-- Windows 冒烟测试：`Pelagia-Windows-x64.exe --smoke C:\path\to\log.txt`，用空白测试帧验证场景与模型加载，不会打开摄像头。
+- 产物：`dist/Pelagia-Setup-x64.exe`（安装程序）、`dist/Pelagia-Windows-x64.exe`（绿色便携版备选）、`dist/Pelagia-Android.apk`。
+- Windows 冒烟测试：`Pelagia-Windows-x64.exe --smoke C:\path\to\log.txt`，用空白测试帧验证场景与模型加载，不会打开摄像头；安装程序另支持 `Pelagia-Setup-x64.exe --silent <log>` 静默安装与 `--uninstall` 卸载。
 - 覆盖安装需复用同一签名；每次发版递增 `android/AndroidManifest.xml` 里的 `versionCode`。切勿提交 `private-signing/`、`*.p12`、`password.txt`（`.gitignore` 已忽略）。
 
 ### 目录结构
