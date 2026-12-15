@@ -12,7 +12,7 @@ using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
 [assembly: AssemblyTitle("Pelagia")]
-[assembly: AssemblyVersion("1.0.4.0")]
+[assembly: AssemblyVersion("1.0.5.0")]
 static class Program {
     [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
     internal static string profile, report;    internal static void Fail(Exception e) {

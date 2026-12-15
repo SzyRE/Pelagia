@@ -3416,7 +3416,7 @@
   // 优先播放同目录下的音频文件：把下载好的歌曲（建议命名 bgm.mp3）放到 index.html 旁边即可；
   // 找不到文件时自动回退到上面的实时合成氛围乐，保证页面不会没有声音。
   const BGM_VOLUME = film?.59:.85;
-  const BGM_CANDIDATES = [];
+  const BGM_CANDIDATES = ['bgm.mp3'];
   const bgm = { el: null, idx: 0, failed: false, fadeTimer: 0 };
   const soundBtn = document.getElementById('sound');
   const soundLabel = document.getElementById('soundLabel');

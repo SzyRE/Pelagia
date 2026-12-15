@@ -8,7 +8,7 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Pelagia Setup")]
-[assembly: AssemblyVersion("1.0.4.0")]
+[assembly: AssemblyVersion("1.0.5.0")]
 static class SetupProgram {
   [STAThread] static int Main(string[] args) {
     Application.EnableVisualStyles();
