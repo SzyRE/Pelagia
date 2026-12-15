@@ -5,9 +5,24 @@ Scene and gesture logic live in `web/`; the Windows and Android apps share that 
 
 一个可离线运行的粒子圣诞树交互项目：星空中的星鲸与粒子圣诞树，支持摄像头手势控制。场景与手势逻辑都在 `web/`，Windows 与 Android 应用共用同一份页面；不联网、不上传、不录制，手势模型在本机 CPU 上通过 WebAssembly 推理。
 
+**[Download installers · 下载安装包 → Releases v1.0.2](https://github.com/SzyRE/Pelagia/releases/tag/v1.0.2)**
+
 ---
 
 ## English
+
+### Download / 下载
+
+> **Installers are in GitHub Releases → [v1.0.2](https://github.com/SzyRE/Pelagia/releases/tag/v1.0.2)**
+> **安装包在 GitHub Releases（页面右侧 Releases，或直接点下面链接）**
+
+| Asset | Direct download |
+| --- | --- |
+| Windows x64 (offline gesture edition) | [Pelagia-Windows-x64.exe](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Windows-x64.exe) |
+| Android APK (offline gesture edition, signed) | [Pelagia-Android.apk](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Android.apk) |
+| Source archive | [Pelagia-Source.zip](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Source.zip) |
+
+All releases: <https://github.com/SzyRE/Pelagia/releases>
 
 ### Features
 
@@ -120,6 +135,19 @@ tools/     Build scripts (windows.py, android.py, Sign.java)
 ---
 
 ## 中文
+
+### 下载
+
+> **安装包在 GitHub Releases → [v1.0.2](https://github.com/SzyRE/Pelagia/releases/tag/v1.0.2)**
+> 在仓库页面右侧的 **Releases** 里，或直接点下面的链接下载。
+
+| 文件 | 直接下载 |
+| --- | --- |
+| Windows x64 离线手势版 | [Pelagia-Windows-x64.exe](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Windows-x64.exe) |
+| 安卓离线手势版 APK（已签名） | [Pelagia-Android.apk](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Android.apk) |
+| 源码压缩包 | [Pelagia-Source.zip](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Source.zip) |
+
+全部版本：<https://github.com/SzyRE/Pelagia/releases>
 
 ### 特点
 
