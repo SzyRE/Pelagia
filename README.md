@@ -5,7 +5,7 @@ Scene and gesture logic live in `web/`; the Windows and Android apps share that 
 
 一个可离线运行的粒子圣诞树交互项目：星空中的星鲸与粒子圣诞树，支持摄像头手势控制。场景与手势逻辑都在 `web/`，Windows 与 Android 应用共用同一份页面；不联网、不上传、不录制，手势模型在本机 CPU 上通过 WebAssembly 推理。
 
-**[Download installers · 下载安装包 → Releases v1.0.2](https://github.com/SzyRE/Pelagia/releases/tag/v1.0.2)**
+**[Download installers · 下载安装包 → Releases v1.0.3](https://github.com/SzyRE/Pelagia/releases/tag/v1.0.3)**
 
 ---
 
@@ -13,14 +13,14 @@ Scene and gesture logic live in `web/`; the Windows and Android apps share that 
 
 ### Download / 下载
 
-> **Installers are in GitHub Releases → [v1.0.2](https://github.com/SzyRE/Pelagia/releases/tag/v1.0.2)**
+> **Installers are in GitHub Releases → [v1.0.3](https://github.com/SzyRE/Pelagia/releases/tag/v1.0.3)**
 > **安装包在 GitHub Releases（页面右侧 Releases，或直接点下面链接）**
 
 | Asset | Direct download |
 | --- | --- |
-| Windows x64 installer (offline gesture edition) | [Pelagia-Setup-x64.exe](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Setup-x64.exe) |
-| Android APK (offline gesture edition, signed) | [Pelagia-Android.apk](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Android.apk) |
-| Source archive | [Pelagia-Source.zip](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Source.zip) |
+| Windows x64 installer (offline gesture edition) | [Pelagia-Setup-x64.exe](https://github.com/SzyRE/Pelagia/releases/download/v1.0.3/Pelagia-Setup-x64.exe) |
+| Android APK (offline gesture edition, signed) | [Pelagia-Android.apk](https://github.com/SzyRE/Pelagia/releases/download/v1.0.3/Pelagia-Android.apk) |
+| Source archive | [Pelagia-Source.zip](https://github.com/SzyRE/Pelagia/releases/download/v1.0.3/Pelagia-Source.zip) |
 
 All releases: <https://github.com/SzyRE/Pelagia/releases>
 
@@ -104,7 +104,7 @@ The standalone HTML contains the scene only (no camera code, no gesture panel). 
 Requirements: Python 3.10+, .NET Framework 4.8 (csc), JDK 17, Android SDK 35 / Build Tools 35.0.0 (or point the script at equivalent jars). No network is needed once dependencies are present.
 
 ```bash
-# Windows x64 EXE (optionally pass a local Microsoft.Web.WebView2 1.0.2903.40 nupkg)
+# Windows x64 EXE (optionally pass a local Microsoft.Web.WebView2 1.0.3903.40 nupkg)
 python tools/windows.py [path/to/wv2.nupkg]
 
 # Android APK (signing keys must live outside the repository)
@@ -138,14 +138,14 @@ tools/     Build scripts (windows.py, android.py, Sign.java)
 
 ### 下载
 
-> **安装包在 GitHub Releases → [v1.0.2](https://github.com/SzyRE/Pelagia/releases/tag/v1.0.2)**
+> **安装包在 GitHub Releases → [v1.0.3](https://github.com/SzyRE/Pelagia/releases/tag/v1.0.3)**
 > 在仓库页面右侧的 **Releases** 里，或直接点下面的链接下载。
 
 | 文件 | 直接下载 |
 | --- | --- |
-| Windows x64 安装版（离线手势版） | [Pelagia-Setup-x64.exe](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Setup-x64.exe) |
-| 安卓离线手势版 APK（已签名） | [Pelagia-Android.apk](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Android.apk) |
-| 源码压缩包 | [Pelagia-Source.zip](https://github.com/SzyRE/Pelagia/releases/download/v1.0.2/Pelagia-Source.zip) |
+| Windows x64 安装版（离线手势版） | [Pelagia-Setup-x64.exe](https://github.com/SzyRE/Pelagia/releases/download/v1.0.3/Pelagia-Setup-x64.exe) |
+| 安卓离线手势版 APK（已签名） | [Pelagia-Android.apk](https://github.com/SzyRE/Pelagia/releases/download/v1.0.3/Pelagia-Android.apk) |
+| 源码压缩包 | [Pelagia-Source.zip](https://github.com/SzyRE/Pelagia/releases/download/v1.0.3/Pelagia-Source.zip) |
 
 全部版本：<https://github.com/SzyRE/Pelagia/releases>
 
@@ -229,7 +229,7 @@ tools/     Build scripts (windows.py, android.py, Sign.java)
 需要 Python 3.10+、.NET Framework 4.8（csc）、JDK 17、Android SDK 35 / Build Tools 35.0.0（或手动指定等价 jar）。依赖就绪后无需联网。
 
 ```bash
-# Windows x64 EXE（可传入本地 Microsoft.Web.WebView2 1.0.2903.40 的 nupkg 离线构建）
+# Windows x64 EXE（可传入本地 Microsoft.Web.WebView2 1.0.3903.40 的 nupkg 离线构建）
 python tools/windows.py [path/to/wv2.nupkg]
 
 # 安卓 APK（签名密钥目录必须在仓库之外）

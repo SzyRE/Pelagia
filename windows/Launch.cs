@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Diagnostics;
 using System.Windows.Forms;
 [assembly: AssemblyTitle("Pelagia")]
-[assembly: AssemblyVersion("1.0.2.0")]
+[assembly: AssemblyVersion("1.0.3.0")]
 class Launch {
   static string Extract(string folder, string version) {
     using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("payload"))

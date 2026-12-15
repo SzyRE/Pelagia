@@ -3448,12 +3448,12 @@
   // 一旦用户手动点过声音按钮，就完全听从用户，不再自动恢复播放。
   let autoStartPending = true;
   let autoStartArmed = false;
-  const AUTO_START_EVENTS = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+  const AUTO_START_EVENTS = ['pointerdown', 'touchstart', 'touchend', 'click', 'wheel', 'keydown'];
   function autoStartOnGesture(e) {
     if (!autoStartPending) return;
     if (e && e.target && e.target.closest && e.target.closest('#sound')) return;
     disarmAutoStart();
-    if (!music.on) startMusic();
+    startMusic();
   }
   function armAutoStart() {
     if (autoStartArmed) return;
@@ -3522,10 +3522,19 @@
   }
 
   function startSynth() {
-    if (music.synthOn) return;
+    if (music.synthOn) { if (music.ctx && music.ctx.state === 'suspended') { try { music.ctx.resume(); } catch (err) {} } return; }
     if (!music.ctx && !initAudio()) return;
     const ac = music.ctx;
-    if (ac.state === 'suspended') ac.resume();
+    if (ac.state === 'suspended') {
+      try { const pr = ac.resume(); if (pr && pr.catch) pr.catch(function () {}); } catch (err) {}
+    }
+    // If the context is still locked (e.g. Android WebView), retry on the next touch.
+    if (ac.state === 'suspended') {
+      const retry = () => { try { ac.resume(); } catch (err) {} };
+      window.addEventListener('pointerdown', retry, { passive: true });
+      window.addEventListener('touchstart', retry, { passive: true });
+      window.addEventListener('click', retry, { passive: true });
+    }
     music.synthOn = true;
     music.chordIdx = 0;
     music.noteIdx = 4;
@@ -3623,7 +3632,12 @@
 
 
   armAutoStart();
-  loadBgm();                 // 预加载（只准备音频，不改变播放入口）
+  loadBgm();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && music.on && music.synthOn && music.ctx && music.ctx.state === 'suspended') {
+      try { music.ctx.resume(); } catch (err) {}
+    }
+  });                 // 预加载（只准备音频，不改变播放入口）
   // Start audio only on a user gesture.
 
   updateBlizzardUI();
