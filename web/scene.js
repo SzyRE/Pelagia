@@ -3452,8 +3452,8 @@
   function autoStartOnGesture(e) {
     if (!autoStartPending) return;
     if (e && e.target && e.target.closest && e.target.closest('#sound')) return;
-    disarmAutoStart();
     startMusic();
+    if ((music.ctx && music.ctx.state === 'running') || (bgm.el && !bgm.el.paused)) disarmAutoStart();
   }
   function armAutoStart() {
     if (autoStartArmed) return;
@@ -3522,27 +3522,37 @@
   }
 
   function startSynth() {
-    if (music.synthOn) { if (music.ctx && music.ctx.state === 'suspended') { try { music.ctx.resume(); } catch (err) {} } return; }
     if (!music.ctx && !initAudio()) return;
     const ac = music.ctx;
-    if (ac.state === 'suspended') {
-      try { const pr = ac.resume(); if (pr && pr.catch) pr.catch(function () {}); } catch (err) {}
+    const unlock = () => {
+      try {
+        const pr = ac.resume();
+        if (pr && pr.then) pr.then(() => { if (ac.state === 'running') disarmAutoStart(); }, function () {});
+      } catch (err) {}
+    };
+    if (ac.state === 'running') disarmAutoStart();
+    else unlock();
+    if (!music.synthOn) {
+      music.synthOn = true;
+      music.chordIdx = 0;
+      music.noteIdx = 4;
+      music.nextChord = ac.currentTime + 0.2;
+      music.nextNote = ac.currentTime + 1.6;
     }
-    // If the context is still locked (e.g. Android WebView), retry on the next touch.
-    if (ac.state === 'suspended') {
-      const retry = () => { try { ac.resume(); } catch (err) {} };
-      window.addEventListener('pointerdown', retry, { passive: true });
-      window.addEventListener('touchstart', retry, { passive: true });
-      window.addEventListener('click', retry, { passive: true });
-    }
-    music.synthOn = true;
-    music.chordIdx = 0;
-    music.noteIdx = 4;
-    music.nextChord = ac.currentTime + 0.2;
-    music.nextNote = ac.currentTime + 1.6;
     music.master.gain.cancelScheduledValues(ac.currentTime);
     music.master.gain.setTargetAtTime(MUSIC_VOL, ac.currentTime, 0.9);
     if (!music.timer) music.timer = setInterval(scheduleMusic, 350);
+    // Keep trying to resume while the context is locked (Android WebView / autoplay policy).
+    if (!music.watch) music.watch = setInterval(() => {
+      if (music.on && music.synthOn && music.ctx && music.ctx.state === 'suspended') unlock();
+    }, 900);
+    if (ac.state === 'suspended') {
+      const retry = () => { if (music.on && music.synthOn && music.ctx) unlock(); };
+      window.addEventListener('pointerdown', retry, { passive: true });
+      window.addEventListener('touchstart', retry, { passive: true });
+      window.addEventListener('touchend', retry, { passive: true });
+      window.addEventListener('click', retry, { passive: true });
+    }
   }
   function stopSynth() {
     music.synthOn = false;
@@ -3632,13 +3642,15 @@
 
 
   armAutoStart();
-  loadBgm();
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && music.on && music.synthOn && music.ctx && music.ctx.state === 'suspended') {
+  loadBgm();                 // 预加载音频文件（若有）
+  startMusic();              // 立即尝试起播；被自动播放策略拦截时由手势/定时器恢复
+  const resumeAudio = () => {
+    if (music.on && music.synthOn && music.ctx && music.ctx.state === 'suspended') {
       try { music.ctx.resume(); } catch (err) {}
     }
-  });                 // 预加载（只准备音频，不改变播放入口）
-  // Start audio only on a user gesture.
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) resumeAudio(); });
+  window.addEventListener('pelagia-resume', resumeAudio);
 
   updateBlizzardUI();
   resize();

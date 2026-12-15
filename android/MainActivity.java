@@ -157,6 +157,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onStart() {
         super.onStart();foreground=true;view.onResume();
+        view.evaluateJavascript("window.dispatchEvent(new Event('pelagia-resume'))",null);
     }
     @Override protected void onStop() {
         foreground=false;
