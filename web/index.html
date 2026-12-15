@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03040a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Pelagia · Silent Night</title>
+<link rel="stylesheet" href="scene.css"><link rel="stylesheet" href="hands.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Rotating particle Christmas tree"></canvas>
+<div id="hull" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="brand"><svg viewBox="0 0 52 38" fill="none" stroke="currentColor" stroke-linejoin="round">
+<path d="M3 7Q16 7 26 16Q35 7 49 7L39 17L30 20L26 31L22 20L13 17Z" fill="#52dbff33" stroke-width="1.65"/>
+<path d="M3 7L22 20L26 16L30 20L49 7M26 16V31M22 7H30M26 3V11"/>
+<ellipse cx="26" cy="19" rx="24" ry="6" stroke-opacity=".65" transform="rotate(-24 26 19)"/></svg>PELAGIA</div>
+<div id="heading" aria-hidden="true"><span id="az">000°</span><div id="ruler"></div></div>
+<div id="toolset">
+<button id="lang" type="button" title="切换语言 · Switch language" aria-label="切换语言 · Switch language">EN</button>
+<button id="hideUi" type="button" title="Focus mode · H" aria-label="Focus mode · H" data-i18n-title="tool.focus" data-i18n-label="tool.focus"><svg viewBox="0 0 24 24"><path d="M3 8V3H8M16 3H21V8M21 16V21H16M8 21H3V16"/><circle cx="12" cy="12" r="4"/></svg></button>
+<button id="full" type="button" title="Fullscreen · F" aria-label="Fullscreen · F" data-i18n-title="tool.full" data-i18n-label="tool.full"><svg viewBox="0 0 24 24"><path d="M14 3H21V10M21 3L14 10M10 21H3V14M3 21L10 14"/></svg></button></div>
+<aside id="sonar">
+ <svg viewBox="0 0 86 86" fill="none" stroke="currentColor"><g opacity=".34"><circle cx="43" cy="43" r="38" stroke-dasharray="1 3"/><circle cx="43" cy="43" r="29"/><circle cx="43" cy="43" r="17" stroke-dasharray="2 3"/><path d="M1 43H85M43 1V85"/></g><g id="dial"><path d="M43 43L16 27A31 31 0 0 1 43 12Z" fill="#40f8ff21" stroke="none"/><path d="M43 43V8"/><circle cx="32" cy="24" r="1.5" fill="#d7ffff"/></g><circle cx="43" cy="43" r="2"/><circle id="loadArc" cx="43" cy="43" r="35" stroke-width="2" stroke-dasharray="0 220" transform="rotate(-90 43 43)"/></svg>
+ <div><b id="phase">DRIFT</b><span id="ratio">0% FORMED</span></div>
+</aside>
+
+<header class="poster">
+  <div class="kicker"><span class="dot"></span><span data-i18n-html="kicker">Winter Solstice &nbsp; / &nbsp; 2026</span></div>
+  <h1>
+    <span class="l1" role="button" tabindex="0" aria-pressed="false" title="Switch mode" data-i18n-title="title.switch" data-i18n="title.silent">Silent</span>
+    <span class="l2" data-i18n="title.night">Night</span>
+  </h1>
+  <div class="rule"></div>
+  <p class="caption" data-i18n-html="caption">Drag to rotate.<br>Scroll or pinch to gather.</p>
+  <button id="morphToggle" type="button"><svg viewBox="0 0 20 20"><path d="M10 1L17 5V15L10 19L3 15V5ZM3 5L10 9L17 5M10 9V19"/></svg><span id="morphName">FORM TREE</span></button>
+  <div class="meta"><span data-i18n="meta.rotate">Drag to rotate</span>&nbsp;&nbsp;·&nbsp;&nbsp;<span class="m-mouse" data-i18n="meta.mouse">Scroll to gather</span><span class="m-touch" data-i18n="meta.touch">Pinch to gather</span></div>
+</header>
+<button id="sound" class="sound" type="button" aria-pressed="false" aria-label="Toggle sound" title="Toggle sound" data-i18n-label="sound.toggle" data-i18n-title="sound.toggle">
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundLabel">Sound Off</span>
+</button>
+<div class="frame" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+<div class="coords" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#9bddff" stroke-width="1.7"><circle cx="32" cy="32" r="23"/><path d="M32 0v18m0 28v18M0 32h18m28 0h18"/><ellipse cx="32" cy="32" rx="31" ry="8.3" transform="rotate(-38 32 32)"/></g><circle cx="32" cy="32" r="4" fill="#c9efff"/></svg><span><b data-i18n-html="coords.name">Orion Field &nbsp; / &nbsp; NGC 1976</b><br>RA 05h 35m &nbsp;&nbsp; DEC −05° 23′</span></div>
+<aside class="tele" aria-hidden="true">
+  <div><span class="t-k" data-i18n="tele.storm">Storm</span><span class="t-v" id="teleStorm">LVL 0</span></div>
+  <div><span class="t-k" data-i18n="tele.particles">Particles</span><span class="t-v" id="teleParts">0000</span></div>
+  <div><span class="t-k" data-i18n="tele.sync">Sync</span><span class="t-v">104 BPM<span class="cur"></span></span></div>
+  <div class="t-bars" id="teleBars"><i style="--f:.5"></i><i style="--f:.72"></i><i style="--f:.9"></i><i style="--f:.65"></i><i style="--f:1"></i><i style="--f:.8"></i><i style="--f:.58"></i><i style="--f:.88"></i><i style="--f:.7"></i><i style="--f:.46"></i></div>
+</aside>
+
+<section id="station" aria-label="Scene controls"><aside class="blizzard" id="blizzard" aria-label="Blizzard" data-i18n-label="blizzard.title">
+  <span class="b-kicker" data-i18n="blizzard.title">Blizzard</span>
+  <div class="b-track" id="blizzardTrack" role="slider" tabindex="0" aria-label="Snow intensity" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-valuetext="Blizzard 0 / 7">
+    <span class="b-rail" aria-hidden="true"></span>
+    <span class="b-fill" id="blizzardFill" aria-hidden="true"></span>
+    <span class="b-ticks" id="blizzardTicks" aria-hidden="true"></span>
+    <span class="b-thumb" id="blizzardThumb" aria-hidden="true"></span>
+  </div>
+  <span class="b-value" id="blizzardVal" aria-hidden="true">LVL 0</span>
+</aside>
+<aside class="treefx" id="treeFx" aria-label="Transition" data-i18n-label="fx.title">
+  <div class="b-fxgroup" role="group" aria-label="Transition" data-i18n-label="fx.title">
+    <span class="b-fxk b-fx-title" aria-hidden="true">TRANSITION</span>
+    <label class="b-fx" for="fxTide"><input type="checkbox" id="fxTide" checked aria-label="Tide" data-i18n-label="fx.tide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14Q6 7 11 11T22 10M2 19Q6 12 11 16T22 15M6 5H18"/></svg><span class="b-fxbox" aria-hidden="true"></span><span class="b-fxk" aria-hidden="true" data-i18n="fx.tide">TIDE</span></label>
+    <label class="b-fx" for="fxBeams"><input type="checkbox" id="fxBeams" checked aria-label="Beams" data-i18n-label="fx.beams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14L14 3M5 19L19 5M11 20L21 10"/></svg><span class="b-fxbox" aria-hidden="true"></span><span class="b-fxk" aria-hidden="true" data-i18n="fx.beams">BEAMS</span></label>
+    <label class="b-fx" for="fxRipple"><input type="checkbox" id="fxRipple" aria-label="Ripples" data-i18n-label="fx.ripple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10C-2 13 5 18 12 18S26 13 20 10M7 9Q12 6 17 9Q21 13 12 14Q3 13 7 9Z"/></svg><span class="b-fxbox" aria-hidden="true"></span><span class="b-fxk" aria-hidden="true" data-i18n="fx.ripple">RIPPLES</span></label>
+    <label class="b-fx" for="fxSwirl"><input type="checkbox" id="fxSwirl" aria-label="Swirl" data-i18n-label="fx.swirl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5C7 -4 -6 16 9 21C22 25 26 7 14 6C5 5 5 17 13 16Q17 15 15 11"/></svg><span class="b-fxbox" aria-hidden="true"></span><span class="b-fxk" aria-hidden="true" data-i18n="fx.swirl">SWIRL</span></label>
+    <label class="b-fx b-fx-none" for="fxNone"><input type="checkbox" id="fxNone" aria-label="None" data-i18n-label="fx.none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg><span class="b-fxbox" aria-hidden="true"></span><span class="b-fxk" aria-hidden="true" data-i18n="fx.none">NONE</span></label>
+    <button type="button" id="replay" title="Replay the current transition" aria-label="Replay" data-i18n-title="fx.replayTitle" data-i18n-label="fx.replayTitle">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.65" aria-hidden="true"><path d="M3 3v5h5M3.3 8a7 7 0 1 1 .7 5.7"/></svg>
+      <span data-i18n="fx.replay">REPLAY</span>
+    </button>
+  </div>
+</aside></section>
+<button id="handTab" type="button" aria-expanded="false" aria-controls="hands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-12 5l-5-7a1.7 1.7 0 0 1 2.5-2Z"/></svg><span data-i18n="gesture.tab">GESTURES</span></button>
+<section id="hands" aria-label="Gesture controls" data-i18n-label="gesture.tab">
+  <div class="handHeading"><b data-i18n="gesture.tab">GESTURES</b><span id="handStatus" role="status">OFF</span></div>
+  <div class="hintGrid">
+    <button data-pose="fist" title="Close your hand" data-i18n-title="pose.fist.title"><span data-i18n="pose.fist.name">Fist</span><em data-i18n="pose.fist.action">Gather</em></button>
+    <button data-pose="palm" title="Spread your fingers" data-i18n-title="pose.palm.title"><span data-i18n="pose.palm.name">Open palm</span><em data-i18n="pose.palm.action">Scatter</em></button>
+    <button data-pose="pinch" title="Move with thumb and index finger together" data-i18n-title="pose.pinch.title"><span data-i18n="pose.pinch.name">Pinch + move</span><em data-i18n="pose.pinch.action">Rotate</em></button>
+    <button data-pose="v" title="Raise your index and middle fingers" data-i18n-title="pose.v.title"><span data-i18n="pose.v.name">V sign</span><em data-i18n="pose.v.action">Starfall</em></button>
+    <canvas id="skeleton" width="188" height="168" aria-hidden="true"></canvas>
+  </div>
+  <div class="handTools">
+    <button id="camera"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3Z"/></svg><span>Enable camera</span></button>
+    <button id="demo" data-i18n="gesture.demo">Demo</button>
+  </div>
+  <div id="handHelp" role="status" data-i18n="help.default">On-device only · No recording</div>
+</section>
+<button id="handLive" hidden aria-label="Stop camera or demo" data-i18n-label="gesture.live"></button>
+
+<script src="i18n.js"></script><script src="scene.js"></script><script src="gestures.js"></script><script src="hands.js"></script></body></html>

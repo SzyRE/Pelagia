@@ -1,0 +1,10 @@
+build/
+dist/
+PelagiaData/
+*.p12
+*.jks
+*.keystore
+password.txt
+*.log
+__pycache__/
+

@@ -1,0 +1,55 @@
+/* Gesture guide and on-device landmark preview */
+#hands,#handTab,#handLive{position:fixed;z-index:7;font:700 clamp(11px,.84vw,16px)/1.35 var(--mono);color:#c4e7ff}
+#hands{left:var(--edge);top:59.8%;width:clamp(240px,19.7vw,364px);padding:1.15em 0 0;border-top:1px solid #90dfff61}
+#hands button,#handTab,#handLive{cursor:pointer}
+#handTab{display:none}
+.handHeading,.handTools{display:flex;align-items:center;justify-content:space-between}
+.handHeading{font-size:.87em;letter-spacing:.16em;color:#94d6ee}
+#handStatus{color:#93a9c8;letter-spacing:.07em}
+#hands[data-mode] #handStatus,.hintGrid button.active span,.hintGrid button.active{color:#80fff1;text-shadow:0 0 14px #20ffffac}
+.hintGrid{position:relative;margin:.63em 0 .85em}
+.hintGrid button{font:inherit;display:flex;gap:5px;align-items:center;color:#c5ddf6;justify-content:space-between;text-align:left;width:66%;border:none;background:transparent;padding:.28em 0}
+.hintGrid button span{color:#9cbdda}
+.hintGrid button:hover,.hintGrid button:hover span{color:white}
+#skeleton{position:absolute;right:0;top:0;width:31%;height:100%;pointer-events:none;opacity:.92;background:radial-gradient(ellipse,#277b9435,transparent 75%)}
+.handTools{gap:.65em}
+#hands #camera,#hands #demo{height:clamp(33px,3.9vh,44px);font-size:.96em;text-transform:none;letter-spacing:.015em;padding:0 .9em;gap:.6em}
+#hands #camera{flex:1;color:#abfbff;border-color:#85faff9e;background:linear-gradient(100deg,#124759e6,#102544aa)}
+#hands #demo{color:#c1cbe7;background:#121d3559;border-color:#719bb880;min-width:26%}
+#handHelp{font-size:.84em;color:#97b9d6;margin-top:.65em;letter-spacing:.015em}
+#handLive{bottom:4.8vh;left:50%;transform:translateX(-50%);font-size:11px;padding:9px 13px;border-radius:3px;background:#071828ec;color:#96fff2;border:1px solid #66ffff70}
+#handLive:not([hidden]){visibility:visible!important}
+#hands[data-mode=demo] #demo,#hands[data-mode=camera] #camera{color:#d5ffff;border-color:#79ffe7}
+@media(min-width:961px) and (min-height:651px){
+ .poster{top:14.8vh}
+ .poster h1 .l1,.poster h1 .l2{font-size:min(5.35vw,8vh)}
+ .poster .rule{margin:1.9vh 0 1.35vh}
+ .poster #morphToggle{margin-top:1.7vh}
+ #hands{top:53.5%}
+ #sonar{bottom:4.4vh}
+ #sonar svg{width:min(6vw,8.2vh)}
+ body:not(.quiet) #handLive{display:none}
+}
+@media(min-width:961px) and (max-height:815px){#sonar{display:none}#hands{top:55%}}
+@media(min-width:961px) and (min-height:651px) and (min-aspect-ratio:16/9){
+ #hands{font-size:min(1.52vh,16px);top:54%;width:clamp(228px,30vh,350px)}
+ .poster .caption{font-size:min(1.75vh,17px)}
+}
+@media(max-width:960px),(max-height:650px){
+ #handTab{display:flex;align-items:center;gap:7px;top:13.5%;right:5vw;padding:9px 11px;font-size:10px;letter-spacing:.07em;background:#09283edb;border-radius:3px;border:1px solid #63d8f789;color:var(--ice)}
+ #handTab svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round}
+ #hands{display:none;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(88vw,352px);font-size:13px;background:#041325fa;padding:20px;border:1px solid #54daf599;box-shadow:0 0 0 100vmax #010c188a,0 0 28px #2598f066;max-height:88vh;overflow:auto;touch-action:pan-y}
+ #handTab[aria-expanded=true]+#hands{display:block}
+ #handTab[aria-expanded=true]{z-index:8}
+ #hands .hintGrid button{padding:6px 0}
+ #hands #skeleton{height:95px;top:8px}
+ #hands #camera,#hands #demo{height:40px}
+ #handLive{left:auto;transform:none;right:5vw;bottom:auto;top:calc(13.5% + 45px);font-size:10px}
+ #handTab[aria-expanded=true]~#handLive{display:none}
+ body.quiet #handLive{display:block!important;top:12vh}
+ body.quiet #handLive[hidden]{display:none!important}
+}
+@media(max-height:650px) and (orientation:landscape){#handTab{top:21%}#handLive{top:calc(21% + 44px)}}
+
+
+.hintGrid button em{font-style:normal}

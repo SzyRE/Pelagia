@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="art.pelagia.night"
+    android:versionCode="3" android:versionName="1.0.2">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <uses-feature android:name="android.hardware.camera" android:required="false"/>
+  <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+  <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
+  <application android:label="Pelagia" android:theme="@android:style/Theme.Material.NoActionBar"
+      android:icon="@drawable/pelagia" android:allowBackup="false" android:hardwareAccelerated="true"
+      android:usesCleartextTraffic="false">
+    <activity android:name=".MainActivity" android:exported="true"
+        android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>
